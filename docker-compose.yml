@@ -1,0 +1,17 @@
+name: jackspine
+services:
+  backend:
+    build: ./backend
+    ports: ["12500:12500"]
+    volumes:
+      - jackspine_data:/data
+      - ./fixtures:/fixtures:ro
+    environment:
+      数据目录: /data
+      预置目录: /fixtures
+  frontend:
+    build: ./frontend
+    ports: ["7500:80"]
+    depends_on: [backend]
+volumes:
+  jackspine_data:

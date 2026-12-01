@@ -1,0 +1,239 @@
+:root {
+  --墨: #12151a;
+  --墨浅: #1c222b;
+  --线: #2e3744;
+  --字: #e8edf4;
+  --字淡: #9aa6b5;
+  --琥珀: #e2a03a;
+  --琥珀深: #b87a18;
+  --通: #3d9b84;
+  --破: #d4655a;
+  --牌: "Space Grotesk", "Noto Sans SC", sans-serif;
+  --正: "Noto Sans SC", "Space Grotesk", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+}
+body {
+  font-family: var(--正);
+  color: var(--字);
+  background:
+    radial-gradient(900px 420px at 12% -10%, rgba(226, 160, 58, 0.14), transparent 55%),
+    radial-gradient(700px 380px at 90% 0%, rgba(61, 155, 132, 0.08), transparent 50%),
+    linear-gradient(180deg, #0e1116 0%, var(--墨) 40%, #0b0d11 100%);
+}
+
+.壳 {
+  min-height: 100vh;
+}
+.顶栏 {
+  position: relative;
+  padding: 2.2rem 1.5rem 1.4rem;
+  border-bottom: 1px solid var(--线);
+  background: linear-gradient(180deg, rgba(28, 34, 43, 0.92), rgba(18, 21, 26, 0.55));
+  overflow: hidden;
+}
+.顶内 {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.牌英 {
+  font-family: var(--牌);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: var(--琥珀);
+  margin-bottom: 0.35rem;
+}
+.牌名 {
+  font-family: var(--牌);
+  font-size: clamp(2.4rem, 5vw, 3.4rem);
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+.牌骨 {
+  max-width: 36rem;
+  margin: 0.75rem 0 0;
+  color: var(--字淡);
+  line-height: 1.55;
+  font-size: 0.98rem;
+}
+.牌脚 {
+  margin-top: 0.85rem;
+  font-family: var(--牌);
+  font-size: 0.75rem;
+  color: var(--字淡);
+  letter-spacing: 0.08em;
+}
+.针脚纹 {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    var(--琥珀深) 10px 12px,
+    transparent 12px 22px
+  );
+  opacity: 0.55;
+}
+
+.横导 {
+  border-bottom: 1px solid var(--线);
+  background: rgba(18, 21, 26, 0.88);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  backdrop-filter: blur(8px);
+}
+.导内 {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.35rem;
+  padding: 0.55rem 1.25rem;
+}
+.导内 a {
+  color: var(--字淡);
+  text-decoration: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.92rem;
+}
+.导内 a:hover {
+  color: var(--字);
+  background: rgba(226, 160, 58, 0.08);
+}
+.导内 a.亮 {
+  color: var(--墨);
+  background: var(--琥珀);
+  font-weight: 600;
+}
+
+.主 {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 3rem;
+}
+.块题 {
+  font-family: var(--牌);
+  font-size: 1.35rem;
+  margin: 0 0 0.85rem;
+}
+.说明 {
+  color: var(--字淡);
+  margin: 0 0 1rem;
+  line-height: 1.5;
+}
+.行钮 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+button {
+  font-family: var(--正);
+  border: 1px solid var(--琥珀深);
+  background: linear-gradient(180deg, #f0b84a, var(--琥珀));
+  color: #1a1408;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+button.次 {
+  background: transparent;
+  color: var(--字);
+  border-color: var(--线);
+  font-weight: 600;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.提示 {
+  margin: 0 0 0.9rem;
+  color: var(--字淡);
+  font-size: 0.9rem;
+}
+.提示.错 {
+  color: var(--破);
+}
+.卡格 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+.卡 {
+  background: var(--墨浅);
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  padding: 0.85rem 0.9rem;
+}
+.卡 b {
+  display: block;
+  font-family: var(--牌);
+  font-size: 1.45rem;
+  color: var(--琥珀);
+}
+.卡 span {
+  color: var(--字淡);
+  font-size: 0.82rem;
+}
+.表 wrap,
+.表外 {
+  overflow-x: auto;
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  background: rgba(28, 34, 43, 0.72);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--线);
+  white-space: nowrap;
+}
+th {
+  color: var(--字淡);
+  font-weight: 600;
+  background: rgba(0, 0, 0, 0.22);
+}
+tr:last-child td {
+  border-bottom: none;
+}
+.徽通 {
+  color: var(--通);
+  font-weight: 700;
+}
+.徽破 {
+  color: var(--破);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .牌名 {
+    font-size: 2.2rem;
+  }
+  .导内 {
+    padding: 0.45rem 0.75rem;
+  }
+}
