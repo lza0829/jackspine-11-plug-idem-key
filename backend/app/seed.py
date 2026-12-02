@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 插脊枚举
+from app.modules import 插脊枚举, 插拔幂等键
 
 STUBS = [
     "同口再插拒",
@@ -41,6 +41,7 @@ def 现在() -> str:
 def 初始化库() -> None:
     c = 连接()
     插脊枚举.初始化(c)
+    插拔幂等键.初始化(c)
     c.executescript(建表附)
     for 名 in STUBS:
         c.execute("INSERT OR IGNORE INTO 空桩(名,状态) VALUES(?, '空桩')", (名,))
@@ -55,5 +56,7 @@ def 初始化库() -> None:
             )
     if c.execute("SELECT COUNT(*) FROM 宿主口册").fetchone()[0] == 0:
         插脊枚举.演示清台(c)
+        # seed 首插带幂等键一行：口甲以种子键完成首插，键册指向首插树根
+        插拔幂等键.种子首插(c)
     c.commit()
     c.close()

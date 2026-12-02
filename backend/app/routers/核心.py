@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
 from app.db import 连接
-from app.modules import 插脊枚举
+from app.modules import 插脊枚举, 插拔幂等键
 
 api = APIRouter()
 
@@ -24,6 +24,11 @@ class 钉入(BaseModel):
 
 class 口号入(BaseModel):
     口号: str = "口甲"
+
+
+class 撕证入(BaseModel):
+    口号: str
+    幂等键: str
 
 
 def _rows(sql: str, args=()):
@@ -70,12 +75,53 @@ def 演示插棒(body: 口号入 = 口号入()):
 
 @api.get("/api/宿主口")
 def 宿主口():
-    return _rows("SELECT * FROM 宿主口册 ORDER BY 口号")
+    c = 连接()
+    try:
+        return 插拔幂等键.宿主口页行(c)
+    finally:
+        c.close()
 
 
 @api.get("/api/插拔流水")
-def 插拔流水():
-    return _rows("SELECT * FROM 插拔流水 ORDER BY 记时 DESC, 流水号 DESC")
+def 插拔流水(
+    幂等键: str | None = None,
+    键: str | None = None,
+    key: str | None = None,
+):
+    键值 = 幂等键 or 键 or key
+    c = 连接()
+    try:
+        return 插拔幂等键.流水查询(c, 键值)
+    finally:
+        c.close()
+
+
+@api.get("/api/幂等核证")
+@api.get("/api/插拔幂等核证")
+def 幂等核证(
+    口号: str | None = None,
+    幂等键: str | None = None,
+    键: str | None = None,
+    key: str | None = None,
+):
+    """GET 核证幂等：幂等键、树根数、口态、核对点（与插写分路径）。"""
+    键值 = 幂等键 or 键 or key
+    c = 连接()
+    try:
+        return 插拔幂等键.核证(c, 口号=口号, 幂等键=键值)
+    finally:
+        c.close()
+
+
+@api.post("/api/撕幂等证")
+def 撕幂等证(body: 撕证入):
+    c = 连接()
+    try:
+        return 插拔幂等键.撕证(c, body.口号, body.幂等键)
+    except 插脊枚举.脊异常 as e:
+        raise HTTPException(400, str(e)) from e
+    finally:
+        c.close()
 
 
 @api.get("/api/枚举树")
@@ -107,14 +153,14 @@ def 空桩():
 def 插(body: 插入):
     c = 连接()
     try:
-        return 插脊枚举.插(
+        return 插拔幂等键.插写(
             c,
             body.口号,
+            幂等键=body.幂等键,
             厂商=body.厂商,
             产品=body.产品,
             类码=body.类码,
             配置=body.配置,
-            幂等键=body.幂等键,
         )
     except 插脊枚举.脊异常 as e:
         raise HTTPException(400, str(e)) from e
@@ -159,6 +205,9 @@ def 拔(body: 口号入):
 def 枚口核(口号: str | None = None):
     c = 连接()
     try:
-        return 插脊枚举.枚口核(c, 口号)
+        data = 插脊枚举.枚口核(c, 口号)
+        for 行 in data["行"]:
+            行["幂等键"] = 插拔幂等键.口当前键(c, 行["口号"])
+        return data
     finally:
         c.close()

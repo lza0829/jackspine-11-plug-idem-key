@@ -237,3 +237,73 @@ tr:last-child td {
     padding: 0.45rem 0.75rem;
   }
 }
+
+/* 插拔幂等键：键控输入与键列/核对点 */
+.键控 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.7rem 1rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--线);
+  border-radius: 6px;
+  background: rgba(28, 34, 43, 0.72);
+}
+.键控 label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--字淡);
+  font-weight: 600;
+}
+.键输 {
+  font-family: var(--正);
+  font-size: 0.92rem;
+  color: var(--字);
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--线);
+  border-radius: 4px;
+  padding: 0.5rem 0.65rem;
+  min-width: 11rem;
+}
+.键宽 .键输 {
+  min-width: 22rem;
+  max-width: 46vw;
+}
+.键格 {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color: var(--琥珀);
+  font-size: 0.84rem;
+  white-space: nowrap;
+}
+.键空 {
+  color: var(--字淡);
+}
+.键chip {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.78rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.点签 {
+  display: inline-block;
+  margin: 0.1rem 0.25rem 0.1rem 0;
+  padding: 0.12rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.点通 {
+  color: var(--通);
+  border: 1px solid var(--通);
+  background: rgba(46, 160, 90, 0.12);
+}
+.点破 {
+  color: var(--破);
+  border: 1px solid var(--破);
+  background: rgba(220, 80, 70, 0.14);
+}

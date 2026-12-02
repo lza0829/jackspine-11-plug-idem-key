@@ -77,6 +77,11 @@ def 演示清台(c) -> dict:
     初始化(c)
     for t in ("热拔账", "接口占位", "描述符本", "枚举树", "插拔流水", "宿主口册"):
         c.execute(f"DELETE FROM {t}")
+    # 插拔幂等键的键册是邻题物化表：存在则一并清，保证清台后键册不指向旧树
+    if c.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='宿主口幂等键册'"
+    ).fetchone():
+        c.execute("DELETE FROM 宿主口幂等键册")
     ts = 现在()
     ports = [
         ("口甲", "前面板甲口"),
@@ -132,6 +137,20 @@ def 插(
     配置: str = "cfg0",
     幂等键: str = "",
 ) -> dict:
+    # 带幂等键的插写一律走插拔幂等键模块：同键命中首插树、并发只许一树。
+    # 惰性导入避免与 插拔幂等键（它导入本模块）形成环。
+    if 幂等键:
+        from app.modules import 插拔幂等键 as 幂等
+
+        return 幂等.插写(
+            c,
+            口号,
+            幂等键=幂等键,
+            厂商=厂商,
+            产品=产品,
+            类码=类码,
+            配置=配置,
+        )
     port = _口(c, 口号)
     if port["冻结"] == "是":
         raise 脊异常("宿主口已冻结")
